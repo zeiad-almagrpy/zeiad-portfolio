@@ -40,4 +40,14 @@ export const projects = [
     type: "acadmy",
     featured: true,
   },
+  {
+    title: "wasla",
+    description:
+      "منصه الكترنيه نجمع البائع والمشتري ومندوب التوصيل في مكان واحد .",
+    tags: ["TypeScript", "react", "supabase"],
+    live: "https://wasla-xi.vercel.app/",
+    github: "https://github.com/zeiad-almagrpy",
+    type: "acadmy",
+    featured: true,
+  },
 ];
