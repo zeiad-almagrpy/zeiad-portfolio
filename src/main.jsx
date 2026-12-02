@@ -167,16 +167,32 @@ function create() {
           <div className="projects-grid">
             {projects.map(project => (
               <article className="project-card reveal" key={project.title}>
-                <div className={`project-preview ${project.type}`}>
-                  <div className="mock-window">
-                    <div className="mock-top"><i/><i/><i/></div>
-                    <div className="mock-content">
-                      {project.type === "store" && <><strong>ELMAGHRPY</strong><div className="mock-products"><b/><b/><b/></div></>}
-                      {project.type === "makeup" && <><strong>WESAM</strong><div className="mock-photo"/><div className="mock-lines"><i/><i/></div></>}
-                      {project.type === "todo" && <><strong>TO DO LIST</strong><div className="mock-task"/><div className="mock-task"/><div className="mock-task"/></>}
-                    </div>
+                <a
+                  className="project-preview-link"
+                  href={project.live || project.github || "#projects"}
+                  target={project.live || project.github ? "_blank" : undefined}
+                  rel="noreferrer"
+                  aria-label={`Open ${project.title} project`}
+                >
+                  <div className={`project-preview ${project.type || ""}`}>
+                    {project.previewImage ? (
+                      <img className="project-preview-image" src={project.previewImage} alt={`${project.title} website preview`} loading="lazy" />
+                    ) : project.live ? (
+                      <iframe
+                        className="project-live-frame"
+                        src={project.live}
+                        title={`${project.title} live preview`}
+                        loading="lazy"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        sandbox="allow-scripts allow-forms allow-same-origin"
+                      />
+                    ) : (
+                      <div className="preview-placeholder"><span>&lt;/&gt;</span><b>{project.title}</b></div>
+                    )}
+                    <span className="preview-open">View Project ↗</span>
                   </div>
-                </div>
+                </a>
                 <div className="project-body">
                   <div className="project-number">0{projects.indexOf(project) + 1}</div>
                   <h3>{project.title}</h3>
